@@ -7,6 +7,26 @@
 
 **🔗 Live demo:** https://pedalworks.emmanuelfornah.com
 
+## Summary
+
+- **Problem:** A monolithic bicycle-parts application had to be split into independently deployable services without widening access to data or storing cloud keys in CI.
+- **What I built:** The Products and Orders microservices: a React/Vite frontend on S3 and CloudFront, API Gateway, two Python Lambda functions and DynamoDB, all defined in SAM and deployed from GitHub Actions.
+- **Platform and controls:** One IAM role per Lambda function, each scoped to its own table (read-only for Products, PutItem only for Orders), with CloudWatch Logs the only wildcard; GitHub Actions authenticates to AWS through OIDC, so no access keys are stored; a Cognito user pool is provisioned, not yet enforced.
+- **Result:** Live at [pedalworks.emmanuelfornah.com](https://pedalworks.emmanuelfornah.com); CI runs the test suite on every push.
+
+## Part of a larger portfolio
+
+| Project | What it shows | Links |
+| --- | --- | --- |
+| **Hybrid DR platform** (in progress) | On-prem Proxmox built as code and a governed Azure landing zone with policy guardrails at management group scope. Identity hardening and failover in progress. | [Case study](https://emmanuelfornah.com/projects/hybrid-to-cloud/) |
+| **HealthLab Portal** | AI-driven identity verification and document extraction for healthcare intake, with a STRIDE threat model mapped to HIPAA safeguards | [Live](https://healthlabportal.com) · [Code](https://github.com/emmanuelfornah/healthlab-portal) |
+| **Deployment Evolution** | Took an appointment app through three architectures, each in Terraform: EKS, then Multi-AZ Graviton EC2 with blue/green releases and automated rollback (about 40 percent lower shared-core cost than EKS), then a right-sized single Graviton instance at about $11 a month at list price, about 90 percent below the Multi-AZ tier's full bill. The HA tier stays in Terraform and can be redeployed on demand. | [Live](https://appointments.emmanuelfornah.com) · [Code](https://github.com/emmanuelfornah/deployment-evolution) |
+| **PedalWorks** (you are here) | Least-privilege serverless architecture: one scoped role per service, and CI/CD that authenticates through OIDC, so no cloud keys are stored anywhere | [Live](https://pedalworks.emmanuelfornah.com) |
+
+More at [github.com/emmanuelfornah](https://github.com/emmanuelfornah).
+
+---
+
 > **Project status.** This repository implements the Products and Orders
 > services (React/Vite frontend, API Gateway, two Python Lambdas, DynamoDB,
 > S3 + CloudFront hosting, SAM IaC, and a CI/CD pipeline). Sections 1 and 2
