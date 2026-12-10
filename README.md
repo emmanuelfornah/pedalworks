@@ -490,10 +490,9 @@ The following are designed but not yet implemented in this repository:
 
 ## Where This Fits
 
-Part of [`aws-solutions-portfolio`](https://github.com/emmanuelfornah/aws-solutions-portfolio) —
-this is one of four flagship, independently-designed projects there; see that
-repo for the full breadth of AWS work plus certifications and current
-graduate coursework.
+Part of my portfolio: [github.com/emmanuelfornah](https://github.com/emmanuelfornah). This is one of
+three flagship, independently designed projects; the profile page covers the
+rest of my AWS work, certifications and current graduate coursework.
 
 ## Author
 
