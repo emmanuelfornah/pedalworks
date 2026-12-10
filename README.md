@@ -11,7 +11,7 @@
 
 - **Problem:** A monolithic bicycle-parts application had to be split into independently deployable services without widening access to data or storing cloud keys in CI.
 - **What I built:** The Products and Orders microservices: a React/Vite frontend on S3 and CloudFront, API Gateway, two Python Lambda functions and DynamoDB, all defined in SAM and deployed from GitHub Actions.
-- **Platform and controls:** One IAM role per Lambda function, each scoped to its own table (read-only for Products, PutItem only for Orders), with CloudWatch Logs the only wildcard; GitHub Actions authenticates to AWS through OIDC, so no access keys are stored; a Cognito user pool is provisioned, not yet enforced.
+- **Platform and controls:** One IAM role per Lambda function, each scoped to its own table (read-only for Products, PutItem only for Orders), with CloudWatch Logs the only wildcard; GitHub Actions authenticates to AWS through OIDC, so no access keys are stored.
 - **Result:** Live at [pedalworks.emmanuelfornah.com](https://pedalworks.emmanuelfornah.com); CI runs the test suite on every push.
 
 ## Part of a larger portfolio
@@ -507,6 +507,10 @@ The following are designed but not yet implemented in this repository:
 - **Backend unit tests** — pytest + moto for the Lambda handlers
 
 ---
+
+## Known limitations
+
+A Cognito user pool is provisioned but not yet enforced on the API.
 
 ## Where This Fits
 
